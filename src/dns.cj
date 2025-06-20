@@ -3,7 +3,7 @@
  */
 package httpclient4cj
 
-@When[os != "Windows"]
+@When[os != "Windows" && os != "macOS"]
 @C
 struct addrinfo {
     var ai_flags: Int32 = 0
@@ -13,6 +13,19 @@ struct addrinfo {
     var ai_addrlen: Int32 = 0
     var ai_addr: CPointer<sockaddr_in> = CPointer<sockaddr_in>()
     var ai_canonname: CPointer<UInt8> = CPointer<UInt8>()
+    var ai_next: CPointer<addrinfo> = CPointer<addrinfo>()
+}
+
+@When[os == "macOS"]
+@C
+struct addrinfo {
+    var ai_flags: Int32 = 0
+    var ai_family: Int32 = 0
+    var ai_socktype: Int32 = 0
+    var ai_protocol: Int32 = 0
+    var ai_addrlen: Int32 = 0
+    var ai_canonname: CPointer<UInt8> = CPointer<UInt8>()
+    var ai_addr: CPointer<sockaddr_in> = CPointer<sockaddr_in>()
     var ai_next: CPointer<addrinfo> = CPointer<addrinfo>()
 }
 
