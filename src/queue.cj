@@ -6,7 +6,7 @@
  * @file The file declares the ConcurrentQueue class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is ConcurrentQueue<T>
@@ -41,7 +41,7 @@ class ConcurrentQueue<T> <: Iterable<T> {
      *
      * @since
      */
-    public func add(item: T) {
+    public func add(item: T): Unit {
         m.lock()
         try {
             this.list.add(item)
@@ -56,13 +56,13 @@ class ConcurrentQueue<T> <: Iterable<T> {
         }
     }
 
-    public func remove(at!: Int64) {
+    public func remove(at!: Int64): ?T {
         synchronized(m) {
             list.remove(at: at)
         }
     }
 
-    public func removeIf(predicate: (T) -> Bool) {
+    public func removeIf(predicate: (T) -> Bool): Unit {
         synchronized(m) {
             list.removeIf(predicate)
         }

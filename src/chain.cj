@@ -7,7 +7,7 @@
  * The file declars the Interceptor interface.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Chain

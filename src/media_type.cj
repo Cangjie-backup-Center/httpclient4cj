@@ -7,7 +7,7 @@
  * The file declares the all interfaces.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 public class MediaType <: ToString {
     private static let TOKEN: String = "([a-zA-Z0-9-!#$%&'*+.^_`{|}~]+)"
@@ -101,7 +101,7 @@ public class MediaType <: ToString {
         return charset
     }
 
-    public func toString() {
+    public func toString(): String {
         return string
     }
 }

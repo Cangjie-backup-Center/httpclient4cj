@@ -6,7 +6,7 @@
  * @file The file declares the H2Stream class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is H2Stream
@@ -51,7 +51,7 @@ public class H2Stream {
      *
      * @since 0.34.3
      */
-    public func getId() {
+    public func getId(): UInt32 {
         return id
     }
 
@@ -170,7 +170,7 @@ public class H2Stream {
      * @param trailers of Header
      * @since 0.34.3
      */
-    public func enqueueTrailers(trailers: Header) {
+    public func enqueueTrailers(trailers: Header): Unit {
         synchronized(mutex) {
             if (sink.finished) {
                 throw IllegalStateException("already finished")
@@ -302,7 +302,7 @@ public class H2Stream {
      *
      * @since 0.34.3
      */
-    public func isOpen() {
+    public func isOpen(): Bool {
         if (has(errorCode)) {
             return false
         }

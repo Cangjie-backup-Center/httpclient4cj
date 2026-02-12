@@ -7,7 +7,7 @@
  * The file declares the RouteSelector class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 let routeCache: HashMap<Address, ArrayList<Route>> = HashMap<Address, ArrayList<Route>>()
 

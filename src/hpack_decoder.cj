@@ -6,7 +6,7 @@
  * @file The file declares the Decoder class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The enum Index type.

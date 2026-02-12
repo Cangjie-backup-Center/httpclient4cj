@@ -7,7 +7,7 @@
  * The file declares the Request class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Request

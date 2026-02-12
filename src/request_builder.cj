@@ -7,7 +7,7 @@
  * The file declares the RequestBuilder class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is RequestBuilder inherited from Builder<Request>

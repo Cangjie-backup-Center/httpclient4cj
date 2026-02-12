@@ -7,7 +7,7 @@
  * The file declares the FormBody class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is FormBody

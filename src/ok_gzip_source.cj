@@ -7,7 +7,7 @@
  * The file declares the OkGzipSource class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 public class OkGzipSource <: Source {
     private let base: ByteBuffer = ByteBuffer()

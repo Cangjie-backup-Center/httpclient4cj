@@ -7,7 +7,7 @@
  * The file declares the Connection class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Connection
@@ -198,7 +198,7 @@ public class Connection {
         _: Bool, // connectionRetryEnabled
         eventListener: EventListener,
         call: Call
-    ) {
+    ): Unit {
         checkSslSocket()
 
         try {
@@ -222,7 +222,7 @@ public class Connection {
         }
     }
 
-    public func onSettings(h2: H2Connection) {
+    public func onSettings(h2: H2Connection): Unit {
         synchronized(connectionPool.mutex) {
             allocationLimit = h2.getMaxConcurrentStreams()
         }
@@ -309,7 +309,7 @@ public class Connection {
     ) {
         let address = route.getAddress()
         var cfg = route.getAddress().getTlsConfig().getOrThrow()
-        cfg.alpnProtocolsList = collectArray(address.getProtocols().iterator())
+        cfg.supportedAlpnProtocols = collectArray(address.getProtocols().iterator())
         try {
             let tcpSocket = connectSocket(connectTimeout, readTimeout, writeTimeout)
             let client = TlsSocket.client(tcpSocket, clientConfig: cfg)
@@ -317,13 +317,9 @@ public class Connection {
             client.writeTimeout = writeTimeout
             client.handshake()
             let realSocket = OKSocket(TlsC(client), readTimeout, writeTimeout)
-            let alpnSelected: ?String = client.alpnProtocolName
             socket = realSocket
             sink = BufferedOutputStream<OutputStream>(realSocket)
             source = OkBuffer(realSocket)
-            if (let Some(alpnSelected) <- alpnSelected) {
-                protocol = Protocol.get(alpnSelected)
-            }
         } catch (e: TlsException) {
             throw ConnectException("${e.message}", e)
         }

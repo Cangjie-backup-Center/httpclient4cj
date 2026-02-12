@@ -7,7 +7,7 @@
  * The file declars the all interfaces.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The interface is ExchangeCodec

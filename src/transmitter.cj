@@ -7,7 +7,7 @@
  * The file declares the Transmitter class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Transmitter
@@ -249,7 +249,7 @@ public class Transmitter {
         }
     }
 
-    public func hasExchangeFinder() {
+    public func hasExchangeFinder(): Bool {
         return has(this.exchangeFinder)
     }
 

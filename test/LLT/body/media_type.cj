@@ -1,0 +1,25 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
+import std.collection.*
+
+main() {
+    let mediaType = MediaType.parse("text/x-markdown; charset=utf-8")
+    match (mediaType) {
+        case Some(contentType) =>
+            let tp = contentType.getType()
+            let sub = contentType.getSubtype()
+            let charset = contentType.getCharset()
+            println("tp = ${tp}")
+            println("sub = ${sub}")
+            println("charset = ${charset}")
+            if (tp == "text" && sub == "x-markdown" && charset == "utf-8") {
+                return 0
+            }
+            return 1
+        case None => return 1
+    }
+}
+

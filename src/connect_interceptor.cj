@@ -7,7 +7,7 @@
  * The file declares the ConnectInterceptor class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is ConnectInterceptor inherited from Interceptor

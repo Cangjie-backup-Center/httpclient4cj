@@ -7,7 +7,7 @@
  * The file declares the Util class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 internal import stdx.compress.zlib.*
 internal import stdx.crypto.crypto.*
@@ -17,6 +17,7 @@ internal import stdx.log.*
 internal import stdx.net.http.*
 internal import stdx.net.http.CookieJar as HttpCookieJar
 internal import stdx.net.tls.*
+internal import stdx.net.tls.common.*
 internal import std.collection.*
 internal import std.collection.concurrent.ConcurrentHashMap
 internal import std.convert.*

@@ -7,7 +7,7 @@
  * The file declares the Source impls.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 abstract class AbstractSource <: Source {
     protected var closed: Bool = false

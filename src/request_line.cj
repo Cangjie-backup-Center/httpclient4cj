@@ -7,7 +7,7 @@
  * The file declares the RequestLine class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 class RequestLine {
     public static func get(request: Request): String {

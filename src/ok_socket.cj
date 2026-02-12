@@ -7,7 +7,7 @@
  * The file declares the OKSocket class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 public class OKSocket <: Resource & InputStream & OutputStream {
     public let client: SocketClient

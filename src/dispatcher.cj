@@ -7,7 +7,7 @@
  * The file declares the Dispatcher class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Dispatcher
@@ -41,7 +41,7 @@ public class Dispatcher {
      * @param idleCallback of Option<()->Unit>
      * @since 0.30.4
      */
-    public func setIdleCallback(idleCallback: Option<() -> Unit>) {
+    public func setIdleCallback(idleCallback: Option<() -> Unit>): Unit {
         this.idleCallback = idleCallback
     }
 
@@ -249,7 +249,7 @@ public class Dispatcher {
      *
      * @since 0.30.4
      */
-    public func cancelAll() {
+    public func cancelAll(): Unit {
         synchronized(mutex) {
             for (index in (0..readyAsyncCalls.size())) {
                 let asyncCall: AsyncCall = readyAsyncCalls.get(index)

@@ -7,7 +7,7 @@
  * The file declares the Protocol enum.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 public enum Protocol <: ToString {
     /**

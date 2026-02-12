@@ -7,7 +7,7 @@
  * The file declares the NoneEventListener class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /*
  * The class is NoneEventListener inherited from EventListener

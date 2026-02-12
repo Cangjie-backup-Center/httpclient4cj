@@ -7,7 +7,7 @@
  * The file declares the Call interface.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is RealCall inherited from Call
@@ -285,7 +285,7 @@ class AsyncCall {
         return realCall.getRequest().getUrl().hostName
     }
 
-    public func cancel() {
+    public func cancel(): Unit {
         realCall.cancel()
     }
 

@@ -7,7 +7,7 @@
  * The file declares the ExchangeCodec class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /* let member CRLF_CRLF type is Array<Byte> */
 let CRLF_CRLF: Array<Byte> = "\r\n\r\n".toArray()
@@ -152,7 +152,7 @@ public class Http1ExchangeCodec <: ExchangeCodec {
         }
     }
 
-    public func getTrailers() {
+    public func getTrailers(): Header {
         if (state != STATE_CLOSED) {
             throw IllegalStateException("too early; can't read the trailers yet")
         }

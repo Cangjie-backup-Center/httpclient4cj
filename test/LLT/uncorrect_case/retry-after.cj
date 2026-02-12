@@ -1,0 +1,48 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+import std.io.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
+import std.time.*
+import stdx.net.http.*
+import std.net.*
+import stdx.encoding.url.*
+import stdx.net.tls.*
+import std.core.*
+// import std.sync.sleep
+
+var port: UInt16 = 0
+
+main() {
+    serve()
+    let url: URL = URL.parse("http://127.0.0.1:${port}/1234")
+    let client: HttpClient= HttpClient.builder().retryOnConnectionFailure(false).build()
+    let request: httpclient4cj.Request = httpclient4cj.Request.builder()
+                                    .url(url)
+                                    .build()
+    let call = client.newCall(request)
+    try{
+        let response: httpclient4cj.Response = call.execute()
+    }catch (e: Exception) {
+        println(e.message)
+        return 1
+    }
+    return 0
+}
+
+
+func serve(){
+    let serverSocket = TcpServerSocket(bindAt: 0)
+    let server = ServerBuilder().listener(serverSocket).build()
+    server.distributor.register("/1234", {httpContext =>
+        let resp = "Hello from /red".toArray()
+        httpContext.responseBuilder.status(503)
+        httpContext.responseBuilder.header("Retry-After", "llllll")
+        httpContext.responseBuilder.body(resp)
+        return
+    })
+    spawn{ server.serve() }
+    sleep(Duration.second)
+    port = (serverSocket.localAddress as IPSocketAddress).getOrThrow().port
+}

@@ -1,0 +1,46 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+import std.io.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
+import std.time.*
+import stdx.net.http.*
+import std.net.*
+import stdx.encoding.url.*
+import stdx.net.tls.*
+import std.core.*
+// import std.sync.sleep
+
+var port: UInt16 = 0
+main() {
+    serve()
+    let url: URL = URL.parse("http://127.0.0.1:${port}/1234")
+    let client: HttpClient= HttpClient.builder().build()
+    let request: httpclient4cj.Request = httpclient4cj.Request.builder()
+                                    .url(url)
+                                    .header("Accept-Encoding","")
+                                    .build()
+    let call = client.newCall(request)
+
+    let response: httpclient4cj.Response = call.execute()
+    client.newCall(request).execute()
+    match (response.getBody()) {
+        case Some(b) => return 0
+        case None => return -1
+    }
+}
+
+func serve(){
+    let serverSocket = TcpServerSocket(bindAt: 0)
+    let server = ServerBuilder().listener(serverSocket).build()
+    server.distributor.register("/1234", { httpContext =>
+        let resp = "Hello from /red".toArray()
+        httpContext.responseBuilder.header("Content-Encoding","gzip")
+        httpContext.responseBuilder.body(resp)
+        return
+    })
+    spawn{ server.serve() }
+    sleep(Duration.second)
+    port = (serverSocket.localAddress as IPSocketAddress).getOrThrow().port
+}

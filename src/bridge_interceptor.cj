@@ -7,7 +7,7 @@
  * The file declares the BridgeInterceptor class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is BridgeInterceptor inherited from Interceptor

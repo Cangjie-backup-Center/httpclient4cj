@@ -5,7 +5,7 @@
  * @file The file declares the Settings class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * Settings describe characteristics of the sending peer, which are used by the receiving peer.
@@ -15,25 +15,25 @@ package httpclient4cj
  * @since 0.34.3
  */
 public class Settings {
-    public static let DEFAULT_INITIAL_WINDOW_SIZE = 65535
+    public static let DEFAULT_INITIAL_WINDOW_SIZE: Int = 65535
 
     /** HTTP/2: Size in bytes of the table used to decode the sender's header blocks. */
-    public static let HEADER_TABLE_SIZE = 1
+    public static let HEADER_TABLE_SIZE: Int = 1
 
     /** HTTP/2: The peer must not send a PUSH_PROMISE frame when this is 0. */
-    public static let ENABLE_PUSH = 2
+    public static let ENABLE_PUSH: Int = 2
 
     /** Sender's maximum number of concurrent streams. */
-    public static let MAX_CONCURRENT_STREAMS = 4
+    public static let MAX_CONCURRENT_STREAMS: Int = 4
 
     /** HTTP/2: Size in bytes of the largest frame payload the sender will accept. */
-    public static let MAX_FRAME_SIZE = 5
+    public static let MAX_FRAME_SIZE: Int = 5
 
     /** HTTP/2: Advisory only. Size in bytes of the largest header list the sender will accept. */
-    public static let MAX_HEADER_LIST_SIZE = 6
+    public static let MAX_HEADER_LIST_SIZE: Int = 6
 
     /** Window size in bytes. */
-    public static let INITIAL_WINDOW_SIZE = 7
+    public static let INITIAL_WINDOW_SIZE: Int = 7
 
     /** Total number of settings. */
     static let COUNT = 10
@@ -122,7 +122,7 @@ public class Settings {
      * @param other of Settings
      * @since 0.34.3
      */
-    public func merge(other: Settings) {
+    public func merge(other: Settings): Unit {
         for (i in 0..COUNT) {
             if (!other.isSet(i)) {
                 continue

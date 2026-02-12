@@ -7,7 +7,7 @@
  * The file declares the CookieJar impls.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class NoCookieJar

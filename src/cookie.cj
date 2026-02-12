@@ -7,7 +7,7 @@
  * The file declares the Cookie class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 let BIG: Int64 = 0xFFFFFF
 

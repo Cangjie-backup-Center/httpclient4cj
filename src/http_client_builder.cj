@@ -7,7 +7,7 @@
  * The file declares the HttpClientBuilder class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is HttpClientBuilder inherited from Builder<HttpClient>

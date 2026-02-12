@@ -7,7 +7,7 @@
  * The file declares the Sink impls.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 class KnownLengthSink <: Sink {
     private var closed: Bool = false

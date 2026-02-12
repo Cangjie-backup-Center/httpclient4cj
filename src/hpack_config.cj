@@ -6,7 +6,7 @@
  * @file The file declars the HpkConf class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /* 128 */
 let CONST_128_I64: Int64 = 0x80

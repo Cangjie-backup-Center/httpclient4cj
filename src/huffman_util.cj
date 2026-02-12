@@ -6,7 +6,7 @@
  * @file The file declars the HuffUtil class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 let HUFF_SYM_TABLE: Array<(UInt32, UInt32)> = [
     (13, 0xffc00000),

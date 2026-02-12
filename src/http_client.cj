@@ -7,7 +7,7 @@
  * The file declares the HttpClient class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is HttpClient
@@ -108,7 +108,7 @@ public class HttpClient {
      *
      * @since 0.29.3
      */
-    public func getRetryOnConnectionFailure() {
+    public func getRetryOnConnectionFailure(): Bool {
         return retryOnConnectionFailure
     }
 

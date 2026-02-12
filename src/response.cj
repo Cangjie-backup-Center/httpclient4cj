@@ -7,7 +7,7 @@
  * The file declares the Response class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Response
@@ -171,7 +171,7 @@ public class Response <: ToString {
      * responses returned from {@link #cacheResponse}, {@link #networkResponse}, and {@link
      * #priorResponse()}.
      */
-    public func close() {
+    public func close(): Unit {
         match (body) {
             case Some(v) => v.close()
             case None => throw IllegalStateException("response is not eligible for a body and must not be closed")

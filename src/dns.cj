@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 let SOCK_ADDR_IPV4_LEN: Int64 = 4
 let SOCK_ADDR_IPV6_LEN: Int64 = 16

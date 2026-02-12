@@ -2,7 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 func invalidatesCache(method: String): Bool {
     return method.equals("POST") || method.equals("PUT") || method.equals("PATCH") || method.equals("DELETE") ||

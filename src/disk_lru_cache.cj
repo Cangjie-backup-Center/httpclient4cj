@@ -6,7 +6,7 @@
  * @file
  * The file declares the CallServerInterceptor class.
  */
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 import std.fs
 
@@ -275,7 +275,7 @@ class DiskLruCache {
         }
     }
 
-    public func delete() {
+    public func delete(): Unit {
         fileSystem.deleteContents(directoryPath)
     }
 
@@ -674,7 +674,7 @@ class Editor {
         }
     }
 
-    public func commit() {
+    public func commit(): Unit {
         synchronized(diskLruCache.lock) {
             if (done) {
                 throw IllegalStateException("can not commit editor now, because it has been done")
@@ -789,11 +789,11 @@ class Snapshot <: Resource {
         return diskLruCache.edit(key, sequenceNumber)
     }
 
-    public func isClosed() {
+    public func isClosed(): Bool {
         return sources.size == 0
     }
 
-    public func close() {
+    public func close(): Unit {
         for (i in 0..sources.size) {
             Util.closeQuietly(sources[i])
         }

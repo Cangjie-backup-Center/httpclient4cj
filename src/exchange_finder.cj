@@ -7,7 +7,7 @@
  * The file declares the ExchangeFinder class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is ExchangeFinder
@@ -374,11 +374,11 @@ public class Exchange {
         return codec.getConnection()
     }
 
-    public func cancel() {
+    public func cancel(): Unit {
         codec.cancel()
     }
 
-    public func detachWithViolence() {
+    public func detachWithViolence(): Unit {
         cancel()
         transmitter.exchangeMessageDone(this, true, true)
     }
@@ -391,7 +391,7 @@ public class Exchange {
         transmitter.exchangeMessageDone(this, true, false)
     }
 
-    public func getTrailers() {
+    public func getTrailers(): Header {
         return codec.getTrailers()
     }
 

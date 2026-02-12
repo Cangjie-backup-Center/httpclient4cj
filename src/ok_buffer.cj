@@ -7,7 +7,7 @@
  * The file declares the OkBuffer class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 public class OkBuffer <: Source {
     private var source: InputStream

@@ -6,7 +6,7 @@
  * @file The file declars the xxxx class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 let PREFACE: String = "PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n"
 
@@ -125,7 +125,7 @@ public class H2Connection {
      *
      * @since 0.34.3
      */
-    public func close() {
+    public func close(): Unit {
         close(ErrorCode.NO_ERROR, ErrorCode.CANCEL, "")
     }
 
@@ -178,7 +178,7 @@ public class H2Connection {
      * @param length of Int64
      * @since 0.34.3
      */
-    public func writeData(streamId: UInt32, outFinished: Bool, buffer: ByteBuffer, length: Int64) {
+    public func writeData(streamId: UInt32, outFinished: Bool, buffer: ByteBuffer, length: Int64): Unit {
         var byteCount = length
         if (byteCount == 0) {
             // Empty data frames are not flow-controlled.
@@ -212,7 +212,7 @@ public class H2Connection {
         }
     }
 
-    public func setSettings(settings: Settings) {
+    public func setSettings(settings: Settings): Unit {
         synchronized(writer.mutex) {
             synchronized(muLock) {
                 if (shutdown) {
@@ -273,7 +273,7 @@ public class H2Connection {
         }
     }
 
-    public func isHealthy() {
+    public func isHealthy(): Bool {
         if (shutdown) {
             return false
         }
@@ -292,7 +292,7 @@ public class H2Connection {
      * @param statusCode of ErrorCode
      * @since 0.34.3
      */
-    public func shutdownConn(statusCode: ErrorCode) {
+    public func shutdownConn(statusCode: ErrorCode): Unit {
         synchronized(writer.mutex) {
             synchronized(muLock) {
                 if (shutdown) {
@@ -444,7 +444,7 @@ public class H2Connection {
      *
      * @since 0.34.3
      */
-    public func getMaxConcurrentStreams() {
+    public func getMaxConcurrentStreams(): Int64 {
         return peerSettings.getMaxConcurrentStreams(100)
     }
 

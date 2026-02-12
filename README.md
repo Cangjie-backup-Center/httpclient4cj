@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.8-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.1.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.1.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-85.0%25-brightgreen" style="display: inline-block;" /> 
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -76,8 +76,8 @@ Httpclient4cj 是一个高效的 HTTP 客户端, 代码参考: https://github.co
 ### 获取HttpClient对象并配置超时时间
 
 ```canjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 
 main() {
@@ -92,8 +92,8 @@ main() {
 ### 同步 GET 请求方法示例
 
 ```canjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 import stdx.encoding.url.*
 
@@ -113,8 +113,8 @@ main() {
 ### 同步 Post 发送json字符串
 
 ```cangjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 
 main() {
@@ -135,8 +135,8 @@ main() {
 ### 同步 Post 发送文件内容
 
 ```cangjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 import std.fs.*
 
@@ -162,8 +162,8 @@ main() {
 ### multipart 发送数据以及多上传文件
 
 ```cangjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 import std.fs.*
 
@@ -194,8 +194,8 @@ main() {
 
 ### chunked分块传输请求
 ```cangjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 import std.io.*
 
@@ -226,8 +226,8 @@ class MyRequestBody <: RequestBody {
 ### 异步请求以及回调
 
 ```
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 
 main() {
@@ -259,8 +259,8 @@ public class MyCallbacks <: Callback {
 ### 拦截器使用
 
 ```cangjie
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 
 main() {
@@ -289,8 +289,8 @@ class MyInterceptor <: Interceptor {
 
 ```cangjie
 import stdx.encoding.url.*
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import std.time.*
 
 main() {
@@ -315,8 +315,8 @@ main() {
 
 ```cangjie
 import stdx.encoding.url.*
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import stdx.net.tls.*
 import std.collection.*
 import std.net.*
@@ -401,8 +401,8 @@ class MyEventListener <: EventListener {
 
 ```cangjie
 import stdx.encoding.url.*
-import httpclient4cj
-import httpclient4cj.*
+import cangjie_tpc::httpclient4cj
+import cangjie_tpc::httpclient4cj.*
 import stdx.net.tls.*
 import std.collection.*
 import std.time.*

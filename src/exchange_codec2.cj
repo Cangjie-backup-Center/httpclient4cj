@@ -6,7 +6,7 @@
  * @file The file manage ExchangeCodec.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is Http2ExchangeCodec
@@ -22,11 +22,11 @@ public class Http2ExchangeCodec <: ExchangeCodec {
     private static let TE = "te"
     private static let ENCODING = "encoding"
     private static let UPGRADE = "upgrade"
-    public static let RESPONSE_STATUS = ":status"
-    public static let TARGET_METHOD = ":method"
-    public static let TARGET_PATH = ":path"
-    public static let TARGET_SCHEME = ":scheme"
-    public static let TARGET_AUTHORITY = ":authority"
+    public static let RESPONSE_STATUS: String = ":status"
+    public static let TARGET_METHOD: String = ":method"
+    public static let TARGET_PATH: String = ":path"
+    public static let TARGET_SCHEME: String = ":scheme"
+    public static let TARGET_AUTHORITY: String = ":authority"
 
     private static let HTTP_2_SKIPPED_REQUEST_HEADERS: Array<String> = [
         CONNECTION,
@@ -82,7 +82,7 @@ public class Http2ExchangeCodec <: ExchangeCodec {
         return res
     }
 
-    public static func readHttp2HeadersList(headerBlock: Header, protocol: Protocol) {
+    public static func readHttp2HeadersList(headerBlock: Header, protocol: Protocol): ResponseBuilder {
         let res = Response.builder().protocol(protocol)
         let header: Header = Header()
         var hasStatus: Bool = false
@@ -171,7 +171,7 @@ public class Http2ExchangeCodec <: ExchangeCodec {
         return result
     }
 
-    public func flushRequest() {
+    public func flushRequest(): Unit {
         http2Connection.flush()
     }
 

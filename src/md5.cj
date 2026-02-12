@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /*
  * md5
@@ -66,7 +66,7 @@ class MD5 {
         a1 = b + ROTLEFT(a1, s)
         return a1
     }
-    public func update(other: Array<UInt8>) {
+    public func update(other: Array<UInt8>): Unit {
         for (i in 0..other.size) {
             this.data[this.datalen] = other[i]
             this.datalen = this.datalen + 1

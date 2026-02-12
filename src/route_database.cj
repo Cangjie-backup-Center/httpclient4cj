@@ -7,7 +7,7 @@
  * The file declares the Address class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 class RouteDatabase {
     public var mutex: Mutex = Mutex()
@@ -25,7 +25,7 @@ class RouteDatabase {
         }
     }
 
-    public func shouldPostpone(route: Route) {
+    public func shouldPostpone(route: Route): Bool {
         synchronized(mutex) {
             return failedRoutes.contains(route)
         }

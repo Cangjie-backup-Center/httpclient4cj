@@ -7,7 +7,7 @@
  * The file declares the Cache class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 import std.fs
 
@@ -446,7 +446,7 @@ class CacheRequest <: Sink {
         editor.commit()
     }
 
-    public func abort() {
+    public func abort(): Unit {
         synchronized(cache.lock) {
             if (done) {
                 return

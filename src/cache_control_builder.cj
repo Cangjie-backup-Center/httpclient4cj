@@ -7,7 +7,7 @@
  * The file declares the CacheControlBuilder class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * Builds a CacheControl request header.

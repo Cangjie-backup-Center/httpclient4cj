@@ -6,7 +6,7 @@
  * @file The file declars the HeaderField class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The type Header field.

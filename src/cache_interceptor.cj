@@ -7,7 +7,7 @@
  * The file declares the CallServerInterceptor class.
  */
 
-package httpclient4cj
+package cangjie_tpc::httpclient4cj
 
 /**
  * The class is CacheInterceptor inherited from Interceptor
@@ -242,7 +242,7 @@ class CacheStrategyFactory {
         let requestCaching: CacheControl = request.getCacheControl()
 
         // 如果请求的Cache-Control中指定了no-cache，则使用网络请求,或者请求头中配置缓存过期时间则使用网络请求
-        if (requestCaching.noCache() || hasConditions(request)) {
+        if (requestCaching.noCache() || hasConditions(request)) { /*cjlint-ignore !G.EXP.03 */
             return CacheStrategy(request, Option<Response>.None)
         }
 
